@@ -258,6 +258,8 @@ img{display:block;max-width:100%}
 .footer-bottom{max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid #252529;color:#77746e;font-size:10px;text-align:center;letter-spacing:.4px}
 .float-wa{position:fixed;right:22px;bottom:22px;width:54px;height:54px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;z-index:90;box-shadow:0 15px 30px rgba(32,184,102,.28);font-size:23px;transition:.25s}
 .float-wa:hover{transform:translateY(-4px)}
+.float-ig{position:fixed;right:22px;bottom:88px;width:54px;height:54px;border-radius:50%;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;display:grid;place-items:center;z-index:90;box-shadow:0 15px 30px rgba(220,39,103,.28);font-size:23px;transition:.25s}
+.float-ig:hover{transform:translateY(-4px)}
 .to-top{position:fixed;left:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:var(--black);color:var(--gold-2);display:grid;place-items:center;z-index:85;opacity:0;visibility:hidden;transition:.3s;box-shadow:0 12px 28px rgba(0,0,0,.22);font-size:15px;border:1px solid rgba(202,164,93,.4)}
 .to-top.show{opacity:1;visibility:visible}
 .to-top:hover{transform:translateY(-3px)}
@@ -360,6 +362,7 @@ a.mm-link:hover{background:#faf9f5;color:var(--gold-3);padding-left:28px}
   .cart{width:100%;max-width:440px}.cart-head{padding:19px}.cart-items{padding:12px 19px}.cart-foot{padding:17px 19px}.total-row strong{font-size:25px}
   .footer{padding:48px 18px 26px}.footer-inner{grid-template-columns:1fr;gap:28px}.footer h3{font-size:22px}.footer p{font-size:11px}
   .float-wa{width:50px;height:50px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:21px}
+  .float-ig{width:50px;height:50px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));font-size:21px}
   .to-top{left:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px}
 }
 @media(max-width:430px){
@@ -576,6 +579,7 @@ body{
     <div class="header-actions">
       <button class="icon-btn" onclick="focusSearch()" title="Buscar perfumes" aria-label="Buscar perfumes"><i class="fa-solid fa-magnifying-glass"></i></button>
       <button class="icon-btn" onclick="toggleCart()" title="Abrir carrinho"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count" id="cartCount">0</span></button>
+      <a class="icon-btn" href="https://www.instagram.com/cseparfum" target="_blank" rel="noopener" title="Instagram @cseparfum" aria-label="Instagram @cseparfum"><i class="fa-brands fa-instagram"></i></a>
       <button class="icon-btn menu-btn" onclick="toggleMenu()" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
     </div>
   </nav>
@@ -913,13 +917,14 @@ body{
   <div class="footer-inner">
     <div><h3>CSE Parfum</h3><p>Fragrâncias inspiradas para quem gosta de presença, elegância e variedade.</p><p style="margin-top:12px"><strong style="color:#d9d8dc">Nossas linhas:</strong><br>Perfume Corporal 50 ml — R$ 60<br>Perfume Capilar 100 ml — R$ 40<br>Body Splash 100 ml — R$ 25</p></div>
     <div><h3>Como comprar</h3><ul class="steps"><li>1. Escolha suas fragrâncias no catálogo</li><li>2. Selecione o formato: corporal, capilar ou splash</li><li>3. Finalize o pedido pelo WhatsApp</li></ul></div>
-    <div><h3>Atendimento</h3><p>Pedidos e disponibilidade<br>WhatsApp • Atendimento direto</p></div>
+    <div><h3>Atendimento</h3><p>Pedidos e disponibilidade<br>WhatsApp • Atendimento direto</p><p style="margin-top:12px"><a href="https://www.instagram.com/cseparfum" target="_blank" rel="noopener" style="color:#d9d8dc;text-decoration:none"><i class="fa-brands fa-instagram"></i> @cseparfum</a><br>Siga a gente no Instagram</p></div>
     <div><h3>Transparência</h3><p>Somos uma marca de fragrâncias inspiradas. As marcas e imagens citadas pertencem aos seus respectivos fabricantes.</p></div>
   </div>
   <div class="footer-bottom">© 2026 CSE Parfum. Todos os direitos reservados.</div>
 </footer>
 
 <a class="float-wa" href="https://wa.me/5514996878508" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+<a class="float-ig" href="https://www.instagram.com/cseparfum" target="_blank" rel="noopener" aria-label="Instagram @cseparfum"><i class="fa-brands fa-instagram"></i></a>
 <button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></button>
 
 <script>
@@ -964,7 +969,7 @@ const products = [
     family: "Doce • Oriental Floral",
     price: 60.00,
     image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaXOkj_2yCSyLK_-YoI8dd9yQViIwhpaiceWBIXPmNkA&s",
-    available: true,
+    available: false,
     description: "<strong>Saída:</strong> Amêndoa, Café, Bergamota e Limão.<br><strong>Corpo:</strong> Jasmim Sambac, Tuberosa, Lírio e Rosa.<br><strong>Base:</strong> Fava Tonka, Cacau, Sândalo e Baunilha."
   },
   {
@@ -1104,7 +1109,7 @@ const products = [
     family: "Aromático • Cítrico Fresco",
     price: 60.00,
     image: "https://www.sephora.com.br/dw/image/v2/BFJC_PRD/on/demandware.static/-/Sites-masterCatalog_Sephora/pt_BR/dw86e71062/images/hi-res-BR/p1_100ml_3348901368247_1500px.jpg?sw=1200&sh=1200&sm=fit",
-    available: true,
+    available: false,
     description: "<strong>Saída:</strong> Bergamota da Calábria e Pimenta.<br><strong>Corpo:</strong> Pimenta de Sichuan, Lavanda, Pimenta Rosa, Vetiver e Patchouli.<br><strong>Base:</strong> Ambroxan, Cedro e Ládano."
   },
   {
@@ -1889,7 +1894,7 @@ const products = [
   category: "feminino",
   family: "Floral • Aldeídico",
   price: 60.00,
-  available: false,
+  available: true,
   image: "https://fimgs.net/mdimg/perfume/o.28711.jpg",
   description: "<strong>Saída:</strong> Aldeídos, Ylang-Ylang, Néroli, Bergamota e Pêssego.<br><strong>Corpo:</strong> Íris, Jasmim, Rosa e Lírio-do-Vale.<br><strong>Base:</strong> Sândalo, Baunilha, Musgo de Carvalho, Vetiver e Patchouli."
 },
