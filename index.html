@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<!-- Google tag (Google Ads AW-18369212972) — adicionada 19/12/2026 para a conversão "Compra" -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=AW-18369212972"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0b0d">
@@ -908,7 +915,7 @@ body{
   <a class="mm-link" onclick="menuGo('catalogo')"><i class="fa-solid fa-bag-shopping"></i> Catálogo</a>
   <a class="mm-link" onclick="menuGo('como-comprar')"><i class="fa-solid fa-star"></i> Como comprar</a>
   <a class="mm-link" onclick="menuGo('sobre')"><i class="fa-solid fa-circle-info"></i> Transparência</a>
-  <div class="mm-foot"><button class="whatsapp" onclick="window.open('https://wa.me/5514996878508','_blank')"><i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp</button></div>
+  <div class="mm-foot"><button class="whatsapp" onclick="cseCompraConversion();window.open('https://wa.me/5514996878508','_blank')"><i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp</button></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2210,6 +2217,15 @@ function toggleMenu(force){
 function menuGo(id){toggleMenu(false);setTimeout(()=>goTo(id),120);return false;}
 function closeAllPanels(){toggleCart(false);toggleMenu(false);}
 
+/* Conversao Google Ads "Compra" (AW-18369212972): conta o clique no WhatsApp como conversao — 19/12/2026 */
+function cseCompraConversion(){
+  try{ if(typeof gtag==="function"){ gtag("event","conversion",{send_to:"AW-18369212972/cQ9ECLLrutscEKzkj7dE"}); } }catch(e){}
+}
+document.addEventListener("click",function(e){
+  var a=e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+  if(a){ cseCompraConversion(); }
+});
+
 function checkoutWhatsApp(){
   if(!cart.length){toast("Seu carrinho está vazio");return;}
   const countPerfumes = cart.reduce((s,x)=> s + (x.type === "perfume" ? x.quantity : 0), 0);
@@ -2224,6 +2240,7 @@ function checkoutWhatsApp(){
   let msg=`Olá, CSE Parfum! Gostaria de fazer um pedido:${items}\n\nSubtotal: ${brl(total)}`;
   if(discount)msg+=`\n🎁 Desconto "leve 3": -${brl(discount)}`;
   msg+=`\n💰 *Total: ${brl(final)}*\n\nPode confirmar disponibilidade e prazo de entrega? Obrigado(a)!`;
+  cseCompraConversion();
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
 }
 
