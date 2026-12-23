@@ -221,13 +221,13 @@ img{display:block;max-width:100%}
 /* ---------- Carrinho ---------- */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);opacity:0;visibility:hidden;z-index:600;transition:.3s}
 .overlay.active{opacity:1;visibility:visible}
-.cart{padding-bottom:env(safe-area-inset-bottom);position:fixed;z-index:700;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.45s var(--ease);display:flex;flex-direction:column;box-shadow:-25px 0 70px rgba(0,0,0,.12)}
+.cart{padding-bottom:env(safe-area-inset-bottom);position:fixed;z-index:700;right:0;top:0;height:100%;width:min(480px,100%);background:#fff;transform:translateX(100%);transition:.45s var(--ease);display:flex;flex-direction:column;box-shadow:-25px 0 70px rgba(0,0,0,.12)}
 .cart.open{transform:none}
 .cart-head{padding:23px 23px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .cart-head h3{font-family:"Playfair Display",serif;font-size:24px;letter-spacing:-.3px}
 .cart-head button{border:0;background:#f4f3f0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
-.discount-progress{padding:13px 23px;background:#fff9eb;color:#936f24;font-size:11.5px;border-bottom:1px solid #f3e6c6;line-height:1.5}
-.discount-progress.success{background:#effaf4;color:#138a4b}
+.cart-progress{padding:10px 12px;background:#fff9eb;color:#936f24;font-size:11px;border:1px solid #f3e6c6;line-height:1.55;border-radius:10px;margin:2px 0 10px}
+.cart-progress.success{background:#effaf4;color:#138a4b;border-color:#cdeeda}
 .cart-items{padding:16px 23px;overflow:auto;flex:1}
 .cart-items::-webkit-scrollbar{width:6px}
 .cart-items::-webkit-scrollbar-thumb{background:#ddd6c8;border-radius:99px}
@@ -237,8 +237,10 @@ img{display:block;max-width:100%}
 .cart-item p{font-size:11px;color:#77736c;margin-top:4px;line-height:1.5}
 .qty{display:inline-flex;align-items:center;gap:6px;background:#f5f4f1;border-radius:99px;padding:4px}
 .qty button{border:0;background:#fff;width:26px;height:26px;border-radius:50%;font-size:11px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-.remove{border:0;background:none;color:#b7b3aa;font-size:11px;margin-left:5px;padding:4px}
-.remove:hover{color:var(--danger)}
+.remove{border:1px solid #f3d9d9;background:#fdf6f6;color:#c0392b;font-size:12px;font-weight:700;margin-top:6px;padding:8px 11px;border-radius:9px;cursor:pointer}
+.remove:hover{background:#fbecec;color:#a93226}
+.clear-cart{border:0;background:none;color:#b7b3aa;font-size:11px;padding:6px;cursor:pointer;text-decoration:underline}
+.clear-cart:hover{color:var(--danger)}
 .cart-foot{padding:21px 23px;border-top:1px solid var(--line);background:#fff}
 .totals{margin-bottom:14px}
 .t-row{display:flex;justify-content:space-between;font-size:12.5px;color:#77736c;padding:4px 0}
@@ -251,6 +253,15 @@ img{display:block;max-width:100%}
 .checkout-note{font-size:10.5px;color:#88847c;background:#f8f7f4;padding:13px;border-radius:11px;margin-bottom:13px;text-align:center;line-height:1.55}
 .whatsapp{width:100%;border:0;background:var(--green);color:#fff;padding:15px;border-radius:13px;font-size:12.5px;font-weight:800;display:flex;justify-content:center;gap:8px;align-items:center;transition:.25s}
 .whatsapp:hover{filter:brightness(.96);transform:translateY(-1px)}
+
+/* ---------- Shopee ---------- */
+.shopee-btn{width:100%;margin-top:10px;border:1px solid #ee4d2d;background:#fff;color:#ee4d2d;border-radius:12px;padding:13px;font-size:12px;font-weight:700;display:flex;justify-content:center;gap:8px;align-items:center;transition:.25s}
+.shopee-btn:hover{background:#ee4d2d;color:#fff;transform:translateY(-1px)}
+.shopee-note{font-size:10.5px;color:#88847c;text-align:center;margin-top:8px;line-height:1.5}
+.shopee-explain p{font-size:13px;color:var(--muted);line-height:1.7;margin:12px 0 20px}
+.shopee-explain .btn{width:100%;margin-top:10px}
+#shopeeModal{z-index:800}
+#shippingModal{z-index:800}
 .continue{width:100%;margin-top:10px;border:1px solid var(--line);background:#fff;color:#666;padding:13px;border-radius:13px;font-size:11.5px;font-weight:700;transition:.25s}
 .continue:hover{border-color:var(--gold);color:var(--gold-3)}
 
@@ -367,7 +378,7 @@ a.mm-link:hover{background:#faf9f5;color:var(--gold-3);padding-left:28px}
   .buy{min-height:42px;margin-top:11px;padding:9px 6px;border-radius:10px;font-size:9px}
   .linhas-inner{padding:60px 16px}
   .modal{padding:10px}.modal-card{width:100%;max-height:94vh;border-radius:20px}.modal-media{height:232px}.modal-media img{height:192px}.modal-content{padding:22px}.modal-title{font-size:25px}.notes{font-size:11.5px;line-height:1.7}
-  .cart{width:100%;max-width:440px}.cart-head{padding:19px}.cart-items{padding:12px 19px}.cart-foot{padding:17px 19px}.total-row strong{font-size:25px}
+  .cart{width:100%;max-width:480px}.cart-head{padding:19px}.cart-items{padding:12px 19px}.cart-foot{padding:17px 19px}.total-row strong{font-size:25px}
   .footer{padding:48px 18px 26px}.footer-inner{grid-template-columns:1fr;gap:28px}.footer h3{font-size:22px}.footer p{font-size:11px}
   .float-wa{width:50px;height:50px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:21px}
   .float-ig{width:50px;height:50px;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));font-size:21px}
@@ -382,6 +393,19 @@ a.mm-link:hover{background:#faf9f5;color:var(--gold-3);padding-left:28px}
   .hero h1{font-size:38px}.product-image{height:166px}.product-body{padding:10px}.product-title{font-size:11px}.price{font-size:18px}.buy{font-size:8.5px}
 }
 @media(min-width:361px) and (max-width:480px){.product-image{height:206px}}
+@media(min-width:701px){
+  .cart-item{grid-template-columns:64px 1fr auto;gap:15px}
+  .cart-item img{width:64px;height:72px}
+  .cart-item h4{font-size:13.5px}
+  .cart-item p{font-size:12px}
+  .qty button{width:28px;height:28px}
+}
+@media(min-width:1440px){
+  .cart{width:540px}
+}
+@media(min-width:1600px){
+  .nav,.hero-inner,.trust-grid,.section,.catalog-inner,.footer-inner,.footer-bottom,.linhas-inner,.container{max-width:1360px}
+}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
@@ -651,7 +675,7 @@ body{
     </div>
     <div class="cat-grid">
       <article class="cat-card" onclick="shopCategory('masculino')" tabindex="0" onkeydown="if(event.key==='Enter')shopCategory('masculino')">
-        <div class="cat-img"><img src="https://images.tcdn.com.br/img/img_prod/1384130/kit_12_porta_perfume_50ml_com_spray_rosca_3_20260731090955_d6ffe126c2de.png" alt="Perfumes masculinos" loading="lazy"><span class="cat-count" id="count-masculino"></span></div>
+        <div class="cat-img"><img src="https://img.lojasrenner.com.br/item/544934750/zoom/1.jpg" alt="212 VIP Black — perfume masculino" loading="lazy" onerror="this.onerror=null;this.src='https://images.tcdn.com.br/img/img_prod/1384130/kit_12_porta_perfume_50ml_com_spray_rosca_3_20260731090955_d6ffe126c2de.png'"><span class="cat-count" id="count-masculino"></span></div>
         <div class="cat-body"><div><h3>Masculinos</h3><span>Amadeirados, cítricos e especiados</span></div><span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span></div>
       </article>
       <article class="cat-card" onclick="shopCategory('feminino')" tabindex="0" onkeydown="if(event.key==='Enter')shopCategory('feminino')">
@@ -659,7 +683,7 @@ body{
         <div class="cat-body"><div><h3>Femininos</h3><span>Florais, doces e frutais</span></div><span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span></div>
       </article>
       <article class="cat-card" onclick="shopCategory('unissex')" tabindex="0" onkeydown="if(event.key==='Enter')shopCategory('unissex')">
-        <div class="cat-img"><img src="https://images.tcdn.com.br/img/img_prod/1384130/kit_12_porta_perfume_50ml_com_spray_rosca_3_20260731090955_d6ffe126c2de.png" alt="Perfumes unissex" loading="lazy"><span class="cat-count" id="count-unissex"></span></div>
+        <div class="cat-img"><img src="https://fimgs.net/mdimg/perfume-thumbs/dark-375x500.93903.avif" alt="Al Dana Lattafa — perfume unissex" loading="lazy" onerror="this.onerror=null;this.src='https://images.tcdn.com.br/img/img_prod/1384130/kit_12_porta_perfume_50ml_com_spray_rosca_3_20260731090955_d6ffe126c2de.png'"><span class="cat-count" id="count-unissex"></span></div>
         <div class="cat-body"><div><h3>Unissex</h3><span>Para todos os momentos</span></div><span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span></div>
       </article>
       <article class="cat-card" onclick="shopCategory('kit')" tabindex="0" onkeydown="if(event.key==='Enter')shopCategory('kit')">
@@ -887,6 +911,30 @@ body{
       <div class="composition"><strong>Composição BodySplash/Colônia:</strong> Álcool, Água e Propilenoglicol.</div>
       <select id="modalTypeSelect" class="type-select"></select>
       <button id="modalBuyBtn" class="btn btn-primary" style="width:100%;margin-top:12px"><i class="fa-solid fa-bag-shopping"></i> Adicionar ao carrinho</button>
+      <button id="modalShopeeBtn" class="shopee-btn" style="display:none" onclick="openShopeeExplain()"><i class="fa-solid fa-store"></i> Comprar pela Shopee</button>
+      <p id="modalShopeeNote" class="shopee-note" style="display:none">Na Shopee o preço é maior por causa das taxas da plataforma.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="shopeeModal" onclick="if(event.target===this)closeShopeeExplain()">
+  <div class="modal-card shopee-explain" style="max-width:420px">
+    <div class="modal-content">
+      <h3 class="modal-title" style="font-size:24px">Por que na Shopee é mais caro?</h3>
+      <p>A Shopee cobra taxas e comissão em cada venda, por isso o preço lá é maior. Comprando direto pelo WhatsApp você paga menos.</p>
+      <a class="btn btn-primary" href="https://br.shp.ee/NW1dKFGo" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i> Ir para a Shopee</a>
+      <button class="btn btn-ghost dark" onclick="closeShopeeExplain()"><i class="fa-brands fa-whatsapp"></i> Comprar pelo WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="shippingModal" onclick="if(event.target===this)closeShippingMsg()">
+  <div class="modal-card shopee-explain" style="max-width:420px">
+    <div class="modal-content">
+      <h3 class="modal-title" style="font-size:24px">Frete grátis a partir de R$ 165</h3>
+      <p>Seu pedido está em <strong id="shippingMsgValue"></strong>. Faltam <strong id="shippingMsgMissing"></strong> para o frete grátis — abaixo disso, o frete é R$ 20,00.</p>
+      <button class="btn btn-primary" onclick="closeShippingMsg();sendWhatsAppOrder()"><i class="fa-brands fa-whatsapp"></i> Entendi, continuar no WhatsApp</button>
+      <button class="btn btn-ghost dark" onclick="closeShippingMsg()"><i class="fa-solid fa-bag-shopping"></i> Continuar comprando</button>
     </div>
   </div>
 </div>
@@ -894,16 +942,19 @@ body{
 <div class="overlay" id="overlay" onclick="closeAllPanels()"></div>
 <aside class="cart" id="cartModal" aria-label="Carrinho">
   <div class="cart-head"><h3>Seu carrinho</h3><button onclick="toggleCart(false)" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
-  <div id="discountProgress" class="discount-progress" style="display:none"></div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-foot">
     <div class="totals">
       <div class="t-row"><span>Subtotal</span><span id="cartSubtotal">R$ 0,00</span></div>
       <div class="t-row discount-row" id="discountRow" style="display:none"><span><i class="fa-solid fa-gift"></i> Desconto "leve 3"</span><span id="cartDiscount">-R$ 0,00</span></div>
+      <div class="t-row" id="shippingRow" style="display:none"><span><i class="fa-solid fa-truck"></i> Frete</span><span id="cartShipping">R$ 20,00</span></div>
       <div class="t-row total-row"><span>Total do pedido</span><strong id="cartTotal">R$ 0,00</strong></div>
     </div>
     <div class="checkout-note"><i class="fa-solid fa-shield-halved"></i> Finalize pelo WhatsApp para confirmar disponibilidade e prazo de entrega.</div>
     <button class="whatsapp" onclick="checkoutWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Finalizar pedido no WhatsApp</button>
+    <button class="clear-cart" id="clearCartBtn" style="display:none" onclick="clearCart()">Limpar carrinho</button>
+    <button id="cartShopeeBtn" class="shopee-btn" style="display:none" onclick="openShopeeExplain()"><i class="fa-solid fa-store"></i> Comprar pela Shopee</button>
+    <p id="cartShopeeNote" class="shopee-note" style="display:none">Na Shopee o preço é maior por causa das taxas da plataforma.</p>
     <button class="continue" onclick="toggleCart(false);goTo('catalogo')"><i class="fa-solid fa-arrow-left"></i> Continuar comprando</button>
   </div>
 </aside>
@@ -1993,6 +2044,8 @@ const products = [
    CONFIGURE AQUI OS PREÇOS DE CADA TIPO DE PRODUTO
    ============================================================ */
 const DISCOUNT_PER_TRIO = 15; // desconto (R$) a cada 3 itens no carrinho
+const FREE_SHIPPING_MIN = 165; // pedido mínimo (R$) para frete grátis
+const SHIPPING_FEE = 20; // frete fixo (R$) quando o pedido fica abaixo do mínimo
 
 const PRODUCT_TYPES = [
   { key: "perfume",    label: "Perfume Corporal 50 ml",    price: 60.00 },
@@ -2022,7 +2075,7 @@ let selectedTypes = {}; // id do produto -> tipo escolhido no card
 
 try {
   const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
-  if (Array.isArray(saved)) cart = saved.map(x=>({...x, type:x.type || (isKit(x)?"kit":"perfume")}));
+  if (Array.isArray(saved)) cart = saved.filter(x=>x && !isNaN(Number(x.id))).map(x=>({id:Number(x.id), type:x.type || (isKit(x)?"kit":"perfume"), quantity:Math.max(1,Number(x.quantity)||1)}));
 } catch(e) { cart = []; }
 
 
@@ -2115,7 +2168,8 @@ function openDetailsModal(id){
   const selType=selectedTypes[p.id]||typesFor(p)[0].key;
   sel.innerHTML=typesFor(p).map(t=>`<option value="${t.key}" ${t.key===selType?"selected":""}>${t.label} — ${brl(t.price)}</option>`).join("");
   const updModalPrice=()=>document.getElementById("modalProductPrice").textContent=brl(priceFor(p,sel.value));
-  sel.onchange=()=>{selectedTypes[p.id]=sel.value;updModalPrice();};updModalPrice();
+  const updShopeeBtn=()=>{const show=p.available && !isKit(p) && sel.value==="perfume";document.getElementById("modalShopeeBtn").style.display=show?"flex":"none";document.getElementById("modalShopeeNote").style.display=show?"block":"none";};
+  sel.onchange=()=>{selectedTypes[p.id]=sel.value;updModalPrice();updShopeeBtn();};updModalPrice();updShopeeBtn();
   const btn=document.getElementById("modalBuyBtn");
   btn.style.display=p.available?"flex":"none";
   btn.onclick=()=>{addToCart(p.id, sel.value); closeDetailsModal();};
@@ -2123,6 +2177,8 @@ function openDetailsModal(id){
   document.body.style.overflow="hidden";
 }
 function closeDetailsModal(){document.getElementById("detailsModal").classList.remove("active");document.body.style.overflow="";}
+function openShopeeExplain(){document.getElementById("shopeeModal").classList.add("active");}
+function closeShopeeExplain(){document.getElementById("shopeeModal").classList.remove("active");}
 
 function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch(e){}}
 function toast(msg){
@@ -2133,18 +2189,20 @@ function toast(msg){
 function addToCart(id,type){
   const p=products.find(x=>x.id===id); if(!p||!p.available)return;
   type=type || selectedTypes[id] || (isKit(p)?"kit":"perfume");
-  const item=cart.find(x=>x.id===id && x.type===type);
+  const item=cart.find(x=>Number(x.id)===Number(id) && x.type===type);
   if(item)item.quantity++; else cart.push({id:p.id, type, quantity:1});
   saveCart(); updateCart(); toggleCart(true); toast("Adicionado ao carrinho");
   try{ if(typeof gtag==="function"){ gtag("event","add_to_cart",{currency:"BRL", value:priceFor(p,type), items:[{item_id:String(p.id), item_name:p.name, item_category:typeLabel(p,type), price:priceFor(p,type), quantity:1}]}); } }catch(e){}
 }
 function changeQuantity(id,type,delta){
-  const item=cart.find(x=>x.id===id && x.type===type); if(!item)return;
+  id=Number(id);
+  const item=cart.find(x=>Number(x.id)===id && x.type===type); if(!item)return;
   item.quantity+=delta;
-  if(item.quantity<=0) cart=cart.filter(x=>!(x.id===id && x.type===type));
+  if(item.quantity<=0) cart=cart.filter(x=>!(Number(x.id)===id && x.type===type));
   saveCart(); updateCart();
 }
-function removeFromCart(id,type){cart=cart.filter(x=>!(x.id===id && x.type===type));saveCart();updateCart();}
+function removeFromCart(id,type){id=Number(id);cart=cart.filter(x=>!(Number(x.id)===id && x.type===type));saveCart();updateCart();}
+function clearCart(){cart=[];saveCart();updateCart();}
 
 function updateCart(){
   const items=document.getElementById("cartItems");
@@ -2157,7 +2215,7 @@ function updateCart(){
 
   // 3. Calcula o valor financeiro total de tudo
   const total=cart.reduce((s,x)=>{
-    const p=products.find(y=>y.id===x.id); return s+(p?priceFor(p,x.type):0)*x.quantity;
+    const p=products.find(y=>y.id===Number(x.id)); return s+(p?priceFor(p,x.type):0)*x.quantity;
   },0);
   
   // 4. Aplica o desconto usando apenas a contagem de Perfumes Corporais
@@ -2166,36 +2224,44 @@ function updateCart(){
   
   document.getElementById("cartCount").textContent=countTotal;
 
+  const hasPerfume=countPerfumes>0;
+  document.getElementById("cartShopeeBtn").style.display=hasPerfume?"flex":"none";
+  document.getElementById("cartShopeeNote").style.display=hasPerfume?"block":"none";
+  document.getElementById("clearCartBtn").style.display=cart.length?"block":"none";
+
   if(!cart.length){
     items.innerHTML='<div class="empty" style="border:0;padding:60px 10px"><i class="fa-solid fa-bag-shopping"></i><p>Seu carrinho está vazio.</p><small>Escolha uma fragrância para começar.</small><button class="btn btn-primary" style="margin-top:18px" onclick="toggleCart(false);goTo(\'catalogo\')"><i class="fa-solid fa-sparkles"></i> Ver catálogo</button></div>';
-    document.getElementById("discountProgress").style.display="none";
   }else{
     items.innerHTML=cart.map(item=>{
-      const p=products.find(y=>y.id===item.id); if(!p)return"";
+      const p=products.find(y=>y.id===Number(item.id)); if(!p)return"";
       const unit=priceFor(p,item.type);
       return `<div class="cart-item">
       <img src="${productImage(p)}" alt="" onerror="this.onerror=null;this.src='https://images.tcdn.com.br/img/img_prod/1384130/kit_12_porta_perfume_50ml_com_spray_rosca_3_20260731090955_d6ffe126c2de.png'">
       <div><h4>${esc(p.name)}</h4><p>${esc(typeLabel(p,item.type))} • ${brl(unit)} cada — <strong>${brl(unit*item.quantity)}</strong></p></div>
       <div>
         <div class="qty"><button onclick="changeQuantity(${item.id},'${item.type}',-1)">−</button><strong>${item.quantity}</strong><button onclick="changeQuantity(${item.id},'${item.type}',1)">+</button></div>
-        <button class="remove" onclick="removeFromCart(${item.id},'${item.type}')">remover</button>
+        <button class="remove" onclick="removeFromCart(${item.id},'${item.type}')">✕ Remover</button>
       </div>
     </div>`;}).join("");
     
-    const prog=document.getElementById("discountProgress");
-    prog.style.display="block";
-    
-    // 5. Exibe a barra de desconto baseada apenas nos Perfumes Corporais
+    // 5. Faixa de progresso (desconto leve-3 + frete grátis) no topo da lista, rola junto com os itens
+    const parts=[];
     if(countPerfumes >= 3){
-      prog.className="discount-progress success";
-      prog.innerHTML=`🎉 <strong>${brl(discount)}</strong> de desconto no combo (Aplicado a ${countPerfumes} Perfume(s) Corporal).`;
+      parts.push(`🎉 <strong>${brl(discount)}</strong> de desconto aplicado (${countPerfumes} corporais).`);
     }else{
       const missing = 3 - (countPerfumes % 3);
-      prog.className="discount-progress";
-      prog.innerHTML=`Faltam <strong>${missing} Perfume${missing>1?"s":""} Corporal</strong> para ganhar ${brl(DISCOUNT_PER_TRIO)} de desconto.`;
+      parts.push(`Faltam <strong>${missing} Perfume${missing>1?"s":""} Corporal</strong> para ganhar ${brl(DISCOUNT_PER_TRIO)} de desconto.`);
     }
+    const shippingHere=(final>=FREE_SHIPPING_MIN?0:SHIPPING_FEE);
+    if(shippingHere===0){parts.push(`🎉 <strong>Frete grátis!</strong> Seu pedido passou de ${brl(FREE_SHIPPING_MIN)}.`);}
+    else{parts.push(`Frete grátis a partir de <strong>${brl(FREE_SHIPPING_MIN)}</strong> — faltam <strong>${brl(FREE_SHIPPING_MIN-final)}</strong>.`);}
+    const allDone=(countPerfumes>=3 && shippingHere===0);
+    items.innerHTML=`<div class="cart-progress${allDone?" success":""}">${parts.join("<br>")}</div>`+items.innerHTML;
   }
-  document.getElementById("cartTotal").textContent=brl(final);
+  const shipping=!cart.length?0:(final>=FREE_SHIPPING_MIN?0:SHIPPING_FEE);
+  const shipRow=document.getElementById("shippingRow");
+  if(shipRow){shipRow.style.display=cart.length?"flex":"none";document.getElementById("cartShipping").textContent=shipping?brl(shipping):"Grátis";}
+  document.getElementById("cartTotal").textContent=brl(final+shipping);
   const subEl=document.getElementById("cartSubtotal"),dRow=document.getElementById("discountRow");
   if(subEl)subEl.textContent=brl(total);
   if(dRow){dRow.style.display=discount?"flex":"none";document.getElementById("cartDiscount").textContent="-"+brl(discount);}
@@ -2228,8 +2294,7 @@ document.addEventListener("click",function(e){
   if(a){ cseCompraConversion(); }
 });
 
-function checkoutWhatsApp(){
-  if(!cart.length){toast("Seu carrinho está vazio");return;}
+function buildWhatsAppMsg(){
   const countPerfumes = cart.reduce((s,x)=> s + (x.type === "perfume" ? x.quantity : 0), 0);
   const discount = Math.floor(countPerfumes/3) * DISCOUNT_PER_TRIO;
   let total=0, items="";
@@ -2239,12 +2304,30 @@ function checkoutWhatsApp(){
     items+=`\n▪ ${x.quantity}x ${p.name}\n   ${typeLabel(p,x.type)} — ${brl(unit*x.quantity)}`;
   });
   const final=Math.max(0,total-discount);
+  const shipping=final>=FREE_SHIPPING_MIN?0:SHIPPING_FEE;
   let msg=`Olá, CSE Parfum! Gostaria de fazer um pedido:${items}\n\nSubtotal: ${brl(total)}`;
   if(discount)msg+=`\n🎁 Desconto "leve 3": -${brl(discount)}`;
-  msg+=`\n💰 *Total: ${brl(final)}*\n\nPode confirmar disponibilidade e prazo de entrega? Obrigado(a)!`;
+  msg+=shipping?`\n🚚 Frete: ${brl(shipping)}`:`\n🚚 Frete: Grátis`;
+  msg+=`\n💰 *Total: ${brl(final+shipping)}*\n\nPode confirmar disponibilidade e prazo de entrega? Obrigado(a)!`;
+  return {msg, final, shipping};
+}
+function sendWhatsAppOrder(){
+  const {msg}=buildWhatsAppMsg();
   cseCompraConversion();
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank","noopener");
 }
+function checkoutWhatsApp(){
+  if(!cart.length){toast("Seu carrinho está vazio");return;}
+  const {final}=buildWhatsAppMsg();
+  if(final<FREE_SHIPPING_MIN){
+    document.getElementById("shippingMsgValue").textContent=brl(final);
+    document.getElementById("shippingMsgMissing").textContent=brl(FREE_SHIPPING_MIN-final);
+    document.getElementById("shippingModal").classList.add("active");
+    return;
+  }
+  sendWhatsAppOrder();
+}
+function closeShippingMsg(){document.getElementById("shippingModal").classList.remove("active");}
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDetailsModal();toggleCart(false);toggleMenu(false);}});
 try{
